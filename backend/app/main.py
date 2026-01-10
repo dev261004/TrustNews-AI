@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from app.utils.logger import configure_logging
+from app.core.config import settings
 from app.api.routes_news import router as news_router
 from app.api.routes_fact_check import router as fact_router
 

@@ -1,0 +1,31 @@
+import time
+from sqlalchemy.orm import Session
+from app.models.raw_news import RawNews
+from app.utils.agent_logger import AgentLogger
+
+class NewsIngestionAgent:
+
+    def ingest(self, db: Session, payload: dict):
+        start = time.time()
+
+        raw_news = RawNews(
+            source=payload["source"],
+            raw_text=payload["text"],
+            raw_category=payload.get("category"),
+            published_at=payload.get("published_at"),
+        )
+
+        db.add(raw_news)
+        db.commit()
+        db.refresh(raw_news)
+
+        AgentLogger.log_agent_execution(
+            db=db,
+            agent_name="NewsIngestionAgent",
+            input_ref=payload["source"],
+            output_ref=str(raw_news.id),
+            decision="Raw news ingested",
+            start_time=start,
+        )
+
+        return raw_news.id
