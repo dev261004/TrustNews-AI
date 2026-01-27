@@ -13,6 +13,17 @@ app = FastAPI(
 app.include_router(news_router, prefix="/news")
 app.include_router(fact_router, prefix="/fact-check")
 
+from app.api.routes_verified_news import router as verified_news_router
+
+app.include_router(
+    verified_news_router,
+    prefix="/verified-news",
+)
+
+from app.api.routes_users import router as user_router
+
+app.include_router(user_router, prefix="/users")
+
 @app.get("/")
 def health_check():
     return {"status": "running", "system": "agentic-news-ai"}

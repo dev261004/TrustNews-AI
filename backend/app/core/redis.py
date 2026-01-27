@@ -19,6 +19,7 @@ class RedisClient:
                     socket_connect_timeout=5,
                     socket_timeout=5,
                     retry_on_timeout=True,
+                    ssl_cert_reqs=None,
                 )
 
                 # Health check

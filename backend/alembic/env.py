@@ -20,10 +20,17 @@ load_dotenv()
 config = context.config
 
 # Override DB URL from environment
+database_url = os.getenv("DATABASE_URL")
+
+# Alembic must use SYNC driver
+if database_url and "+asyncpg" in database_url:
+    database_url = database_url.replace("+asyncpg", "")
+
 config.set_main_option(
     "sqlalchemy.url",
-    os.getenv("DATABASE_URL")
+    database_url
 )
+
 
 # Logging
 if config.config_file_name is not None:
