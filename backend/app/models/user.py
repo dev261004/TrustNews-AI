@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, DateTime
 from app.core.database import Base
-from datetime import datetime
+from datetime import datetime,UTC
 
 class User(Base):
     __tablename__ = "users"
@@ -13,4 +13,4 @@ class User(Base):
     region = Column(String, nullable=True)
     city = Column(String, nullable=True)
 
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=datetime.now(UTC))

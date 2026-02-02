@@ -1,10 +1,10 @@
-from sqlalchemy import Column, Integer, String, Boolean, DateTime
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, JSON
 from sqlalchemy.sql import func
 from app.core.database import Base
 
 
 class NewsSource(Base):
-    __tablename__ = "news_sources"
+    __tablename__ = "news_source"
 
     source_id = Column(Integer, primary_key=True, index=True)
 
@@ -12,6 +12,9 @@ class NewsSource(Base):
     source_type = Column(String, nullable=False)  # rss | api | government
     endpoint_url = Column(String, nullable=False)
 
+    api_key = Column(String, nullable=True)
+    default_params = Column(JSON, nullable=True)
+    
     country = Column(String, nullable=True)
     category = Column(String, nullable=True)
 

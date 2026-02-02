@@ -5,13 +5,7 @@ import os
 from dotenv import load_dotenv
 
 from app.core.database import Base
-from app.models import (
-    raw_news,
-    user,
-    verified_article,
-    claim,
-    agent_log,
-)
+from app.models import *
 
 # Load .env variables
 load_dotenv()
@@ -20,11 +14,12 @@ load_dotenv()
 config = context.config
 
 
+database_url = os.getenv("DATABASE_URL")
 
-config.set_main_option(
-    "sqlalchemy.url",
-    os.getenv("DATABASE_URL") 
-)
+if not database_url:
+    raise RuntimeError("DATABASE_URL is not set. Alembic cannot run.")
+
+config.set_main_option("sqlalchemy.url", database_url)
 
 # Logging
 if config.config_file_name is not None:

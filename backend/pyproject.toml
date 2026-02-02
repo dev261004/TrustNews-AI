@@ -26,6 +26,9 @@ python-dotenv = "^1.0"
 passlib = { extras = ["bcrypt"], version = "^1.7" }
 logger = "^1.4"
 asyncpg = "^0.31.0"
+feedparser = "^6.0.12"
+prometheus-client = "^0.24.1"
+beautifulsoup4 = "^4.14.3"
 
 [tool.poetry.group.dev.dependencies]
 black = "^24.3"
@@ -37,3 +40,9 @@ pytest-asyncio = "^0.23"
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: real external dependencies (RSS, DB)",
+    "external: hits real external services",
+]

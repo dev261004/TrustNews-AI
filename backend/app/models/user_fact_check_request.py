@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
 from app.core.database import Base
-from datetime import datetime
+from datetime import datetime,UTC
 
 class UserFactCheckRequest(Base):
     __tablename__ = "user_fact_check_requests"
@@ -13,5 +13,5 @@ class UserFactCheckRequest(Base):
 
     linked_article_id = Column(Integer, ForeignKey("verified_articles.article_id"), nullable=True)
 
-    requested_at = Column(DateTime, default=datetime.utcnow)
+    requested_at = Column(DateTime, default=datetime.now(UTC))
     resolved_at = Column(DateTime, nullable=True)

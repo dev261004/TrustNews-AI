@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey
 from app.core.database import Base
-from datetime import datetime
+from datetime import datetime,UTC
 
 class VerifiedArticle(Base):
     __tablename__ = "verified_articles"
@@ -12,4 +12,4 @@ class VerifiedArticle(Base):
     final_confidence_score = Column(Float, nullable=False)
 
     summary = Column(String, nullable=True)
-    verified_at = Column(DateTime, default=datetime.utcnow)
+    verified_at = Column(DateTime, default=datetime.now(UTC))

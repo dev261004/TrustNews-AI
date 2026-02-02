@@ -12,3 +12,4 @@ from app.models.notification_queue import NotificationQueue
 from app.models.delivery_log import DeliveryLog
 from app.models.user_fact_check_request import UserFactCheckRequest
 from app.models.agent_log import AgentExecutionLog
+from app.models.news_source import NewsSource

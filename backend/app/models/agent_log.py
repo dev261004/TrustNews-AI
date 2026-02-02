@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, Float, DateTime
 from app.core.database import Base
-from datetime import datetime
+from datetime import datetime,UTC
 
 class AgentExecutionLog(Base):
     __tablename__ = "agent_execution_log"
@@ -14,4 +14,4 @@ class AgentExecutionLog(Base):
     decision_summary = Column(String, nullable=True)
     execution_time = Column(Float, nullable=True)
 
-    timestamp = Column(DateTime, default=datetime.utcnow)
+    timestamp = Column(DateTime, default=datetime.now(UTC))

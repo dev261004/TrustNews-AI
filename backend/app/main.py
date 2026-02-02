@@ -24,6 +24,11 @@ from app.api.routes_users import router as user_router
 
 app.include_router(user_router, prefix="/users")
 
+
+from app.api.routes_metrics import router as metrics_router
+
+app.include_router(metrics_router)
+
 @app.get("/")
 def health_check():
     return {"status": "running", "system": "agentic-news-ai"}
