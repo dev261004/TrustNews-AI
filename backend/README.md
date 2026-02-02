@@ -9,6 +9,8 @@ Agentic AI-based Verified News Intelligence System
 - PostgreSQL database
 - Redis server
 - Poetry (Python package manager)
+- supabase for cloud postgree
+- upstash for redis cloud
 
 ### Installation
 
@@ -52,12 +54,12 @@ The API will be available at `http://localhost:8000`
 
 **Run migrations**:
 ```bash
-alembic upgrade head
+poetry run alembic upgrade head
 ```
 
 **Create new migration**:
 ```bash
-alembic revision --autogenerate -m "description"
+poetry run alembic revision --autogenerate -m "description"
 ```
 
 
@@ -79,6 +81,7 @@ mypy .
 
 ```
 backend/
+|
 ├── app/
 │   ├── agents/          # AI agent implementations
 │   ├── api/             # FastAPI routes
